@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pertemuan 2: Klasifikasi Kuantitatif Hadis Ahad - ILMU HADIS</title>
+    <style>
+        :root {
+            --primary-color: #1a5f2a; /* Hijau Pesantren */
+            --secondary-color: #d4af37; /* Emas */
+            --text-dark: #2c3e50;
+            --bg-light: #f8f9fa;
+            --white: #ffffff;
+            --border-color: #e0e0e0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        
+        body { line-height: 1.6; color: var(--text-dark); background-color: var(--bg-light); padding-bottom: 5rem; }
+
+        /* Navigation Bar for Chapter */
+        .chapter-nav { background: var(--primary-color); color: var(--white); padding: 1rem 0; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .nav-container { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 20px; }
+        .chapter-title { font-size: 1.1rem; font-weight: bold; }
+        .nav-links a { color: rgba(255,255,255,0.9); text-decoration: none; margin-left: 20px; font-size: 0.9rem; transition: 0.3s; }
+        .nav-links a:hover { color: var(--secondary-color); }
+
+        /* Main Content Layout */
+        .content-wrapper { max-width: 900px; margin: 3rem auto; padding: 0 20px; }
+        
+        h1 { font-size: 2.2rem; color: var(--primary-color); margin-bottom: 0.5rem; border-bottom: 3px solid var(--secondary-color); padding-bottom: 10px; display: inline-block; }
+        h2 { font-size: 1.6rem; color: var(--primary-color); margin-top: 2.5rem; margin-bottom: 1rem; }
+        h3 { font-size: 1.3rem; color: #444; margin-top: 2rem; margin-bottom: 0.8rem; }
+        p { margin-bottom: 1.2rem; text-align: justify; }
+
+        /* Special Boxes */
+        .hadith-box { background: #fffbeb; border-left: 5px solid var(--secondary-color); padding: 1.5rem; margin: 2rem 0; border-radius: 0 8px 8px 0; font-style: italic; }
+        .hadith-arab { font-family: 'Traditional Arabic', serif; font-size: 1.8rem; text-align: right; direction: rtl; margin-bottom: 0.5rem; color: var(--primary-color); }
+        
+        .info-box { background: #eef5f0; border: 1px solid #cde0d0; padding: 1.5rem; border-radius: 8px; margin: 2rem 0; }
+        .info-box strong { color: var(--primary-color); }
+
+        /* Tables */
+        table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; background: var(--white); border-radius: 8px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        th { background: var(--primary-color); color: var(--white); padding: 12px 15px; text-align: left; }
+        td { padding: 12px 15px; border-bottom: 1px solid var(--border-color); vertical-align: top; }
+        tr:last-child td { border-bottom: none; }
+        tr:nth-child(even) { background-color: #f9fdf9; }
+
+        /* Sanad Example */
+        .sanad-chain { background: #333; color: #fff; padding: 1.5rem; border-radius: 8px; font-family: monospace; font-size: 0.95rem; margin: 1.5rem 0; line-height: 2; }
+        .sanad-arrow { color: var(--secondary-color); margin: 0 5px; }
+
+        /* Quiz / Uji Formatif Section */
+        .quiz-section { margin-top: 4rem; background: var(--white); padding: 3rem; border-radius: 12px; box-shadow: 0 5px 25px rgba(0,0,0,0.08); border-top: 5px solid var(--primary-color); }
+        .quiz-header { text-align: center; margin-bottom: 2rem; }
+        .quiz-header h2 { border-bottom: none; margin-top: 0; }
+        
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; font-weight: bold; margin-bottom: 0.5rem; color: var(--primary-color); }
+        .form-control { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 6px; font-size: 1rem; transition: 0.3s; }
+        .form-control:focus { outline: none; border-color: var(--primary-color); box-shadow: 0 0 0 3px rgba(26, 95, 42, 0.1); }
+        select.form-control { appearance: none; background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e"); background-repeat: no-repeat; background-position: right 1rem center; background-size: 1em; }
+
+        .question-block { margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px dashed #ddd; }
+        .question-text { font-weight: 600; margin-bottom: 1rem; font-size: 1.05rem; }
+        .options label { display: block; padding: 10px; margin-bottom: 5px; cursor: pointer; border-radius: 6px; transition: 0.2s; }
+        .options label:hover { background: #f0f0f0; }
+        .options input[type="radio"] { margin-right: 10px; accent-color: var(--primary-color); }
+
+        textarea.form-control { min-height: 120px; resize: vertical; }
+
+        /* Buttons & Results */
+        .btn-group { display: flex; gap: 15px; flex-wrap: wrap; margin-top: 2rem; }
+        .btn { padding: 14px 28px; border: none; border-radius: 50px; font-weight: bold; cursor: pointer; transition: 0.3s; font-size: 1rem; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+        .btn-primary { background: var(--primary-color); color: white; }
+        .btn-primary:hover { background: #12421d; transform: translateY(-2px); }
+        .btn-secondary { background: var(--secondary-color); color: #000; }
+        .btn-secondary:hover { background: #b5952f; transform: translateY(-2px); }
+        .btn-outline { background: transparent; border: 2px solid var(--primary-color); color: var(--primary-color); }
+        .btn-outline:hover { background: var(--primary-color); color: white; }
+
+        .result-box { display: none; background: #eef5f0; padding: 2rem; border-radius: 8px; margin-top: 2rem; text-align: center; border: 2px solid var(--primary-color); }
+        .score-display { font-size: 3rem; font-weight: bold; color: var(--primary-color); margin: 1rem 0; }
+        .feedback-msg { font-size: 1.1rem; color: #555; margin-bottom: 1.5rem; }
+
+        /* Footer Navigation */
+        .chapter-footer { margin-top: 4rem; padding-top: 2rem; border-top: 1px solid #ddd; display: flex; justify-content: space-between; }
+        .chapter-footer a { text-decoration: none; color: var(--primary-color); font-weight: bold; display: flex; align-items: center; gap: 8px; transition: 0.3s; }
+        .chapter-footer a:hover { color: var(--secondary-color); }
+
+        @media (max-width: 768px) {
+            .content-wrapper { padding: 0 15px; margin: 2rem auto; }
+            h1 { font-size: 1.8rem; }
+            .quiz-section { padding: 1.5rem; }
+            .btn-group { flex-direction: column; }
+            .btn { width: 100%; }
+            .chapter-footer { flex-direction: column; gap: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Chapter Navigation -->
+    <nav class="chapter-nav">
+        <div class="nav-container">
+            <div class="chapter-title">ILMU HADIS | Pertemuan 2</div>
+            <div class="nav-links">
+                <a href="index.html">🏠 Beranda</a>
+                <a href="#materi">📖 Materi</a>
+                <a href="#uji-formatif">✍️ Uji Formatif</a>
+                <a href="3.html">Pertemuan 3 →</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="content-wrapper" id="materi">
+        <h1>Klasifikasi Kuantitatif Hadis Ahad</h1>
+        <p style="font-size: 1.1rem; color: #666; margin-top: -0.5rem;">Masyhur, Aziz, dan Gharib: Memahami Tingkatan Berdasarkan Jumlah Perawi</p>
+
+        <div class="hadith-box">
+            <div class="hadith-arab">مَنْ كَذَبَ عَلَيَّ مُتَعَمِّدًا فَلْيَتَبَوَّأْ مَقْعَدَهُ مِنَ النَّارِ</div>
+            <p><strong>HR. Bukhari & Muslim</strong><br>
+            "Barangsiapa berdusta atas namaku dengan sengaja, maka hendaklah ia menyiapkan tempat duduknya di neraka."<br>
+            <em>Hadis ini merupakan contoh klasik hadis Masyhur dari sisi periwayatan (karena diriwayatkan oleh puluhan sahabat), namun status kualitasnya adalah Mutawatir Lafzhi karena jumlah perawinya mencapai batas mutawatir di setiap thabaqat.</em></p>
+        </div>
+
+        <h2>1. Pendahuluan: Urgensi Klasifikasi Kuantitatif</h2>
+        <p>Pada pertemuan sebelumnya, kita telah memahami bahwa Hadis Ahad adalah hadis yang tidak mencapai derajat mutawatir. Namun, "tidak mutawatir" bukan berarti seragam. Para ulama Mustalahul Hadis melakukan subdivisi lebih lanjut berdasarkan jumlah perawi yang meriwayatkan hadis tersebut pada setiap tingkatan sanad (thabaqat). Klasifikasi ini penting karena jumlah perawi berkorelasi positif dengan kekuatan transmisi dan tingkat kepercayaan terhadap riwayat tersebut.</p>
+        
+        <p>Imam Al-Nawawi dalam <em>Taqrib al-Taisir</em> dan Imam Al-Suyuthi dalam <em>Tadrib al-Rawi</em> menegaskan bahwa pembagian menjadi Masyhur, Aziz, dan Gharib membantu peneliti hadis dalam memetakan jalur periwayatan dan mengidentifikasi potensi kelemahan atau kekuatan sebuah sanad secara visual dan struktural. Pemahaman ini juga menjadi prasyarat sebelum masuk ke evaluasi kualitas (Sahih/Hasan/Da'if) pada pertemuan selanjutnya.</p>
+
+        <h2>2. Definisi Teknis Masyhur, Aziz, dan Gharib</h2>
+        <p>Berikut adalah penjabaran detail ketiga kategori Hadis Ahad berdasarkan konsensus jumhur ulama:</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 20%;">Kategori</th>
+                    <th style="width: 40%;">Definisi Teknis</th>
+                    <th>Ciri Khas & Implikasi</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Masyhur</strong></td>
+                    <td>Hadis yang diriwayatkan oleh <strong>3 orang atau lebih</strong> pada salah satu thabaqat sanad, namun belum mencapai batas mutawatir (biasanya kurang dari 10-20 perawi tergantung pendapat ulama).</td>
+                    <td>Disebut juga <em>Mustafidl</em>. Memiliki popularitas tinggi di kalangan ahli hadis. Seringkali menjadi rujukan utama dalam kitab-kitab hadis standar.<br><br><strong>Catatan:</strong> Masyhur bisa Sahih, Hasan, atau Da'if. Status "Masyhur" hanya menunjuk kuantitas, bukan kualitas.</td>
+                </tr>
+                <tr>
+                    <td><strong>Aziz</strong></td>
+                    <td>Hadis yang diriwayatkan oleh <strong>minimal 2 orang</strong> pada salah satu thabaqat sanad, meskipun di thabaqat lain hanya diriwayatkan oleh 1 orang.</td>
+                    <td>Berasal dari kata <em>'azza ya'uzzu</em> (langka/sedikit). Lebih kuat dari Gharib karena adanya dukungan minimal satu perawi lain di generasi yang sama. Jarang ditemukan dalam kitab-kitab induk kecuali melalui jalur tertentu.</td>
+                </tr>
+                <tr>
+                    <td><strong>Gharib</strong></td>
+                    <td>Hadis yang diriwayatkan oleh <strong>hanya 1 orang</strong> pada salah satu thabaqat sanad, baik di level sahabat, tabi'in, maupun tabi'ut tabi'in.</td>
+                    <td>Disebut juga <em>Fard</em>. Memiliki risiko tertinggi terhadap kesalahan periwayatan. Perlu verifikasi ekstra ketat terhadap kredibilitas perawi tunggal tersebut. Jika perawi tunggalnya tsiqah, hadis tetap bisa Sahih.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="info-box">
+            <strong>💡 Poin Kritis:</strong> Penentuan Masyhur/Aziz/Gharib didasarkan pada <strong>thabaqat dengan jumlah perawi paling sedikit</strong>. Contoh: Jika sebuah hadis diriwayatkan oleh 10 orang di level Tabi'in, tetapi hanya 1 orang di level Sahabat, maka hadis tersebut berstatus <strong>Gharib</strong>, bukan Masyhur. Kelemahan ada pada mata rantai yang paling lemah/sedikit.
+        </div>
+
+        <h2>3. Ilustrasi Sanad Konkret</h2>
+        <p>Visualisasi berikut menunjukkan bagaimana perbedaan jumlah perawi terlihat dalam struktur sanad:</p>
+        
+        <div class="sanad-chain">
+            CONTOH SANAD AZIZ:<br><br>
+            Al-Bukhari <span class="sanad-arrow">←</span> Musaddad <span class="sanad-arrow">←</span> Yahya bin Sa'id <span class="sanad-arrow">←</span> Syu'bah<br>
+            Muslim <span class="sanad-arrow">←</span> Qutaibah <span class="sanad-arrow">↗</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&...... (2 perawi di thabaqat Tabi'in)<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp...... (1 perawi di thabaqat Sahabat)<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&......
+        </div>
+
+        <h2>4. Dalil dan Referensi Pendukung</h2>
+        <p>Klasifikasi ini bersumber dari karya-karya otoritatif ulama Mustalahul Hadis:</p>
+        <ul>
+            <li><strong>Ibnu Shalah (w. 643 H)</strong> dalam <em>Muqaddimah Ibn al-Shalah</em>: Membagi hadis Ahad menjadi tiga bagian berdasarkan jumlah perawi.</li>
+            <li><strong>Al-Nawawi (w. 676 H)</strong> dalam <em>Taqrib al-Taisir</em>: Menyempurnakan definisi dan memberikan contoh-contoh praktis.</li>
+            <li><strong>Al-Suyuthi (w. 911 H)</strong> dalam <em>Tadrib al-Rawi</em>: Menambahkan nuansa tentang hubungan antara kuantitas dan kualitas.</li>
+        </ul>
+
+        <h2>5. Kesalahan Umum dalam Memahami Klasifikasi Ini</h2>
+        <p>Banyak pemula keliru menganggap bahwa:</p>
+        <ul>
+            <li>"Masyhur pasti Sahih" → <strong>SALAH.</strong> Banyak hadis Masyhur yang sebenarnya Da'if atau bahkan Maudhu' karena popularitasnya tidak menjamin validitas sanad.</li>
+            <li>"Gharib pasti Da'if" → <strong>SALAH.</strong> Hadis Gharib yang diriwayatkan oleh perawi tsiqah yang dhabit tetap berstatus Sahih Li-Dzatihi.</li>
+            <li>"Aziz lebih kuat dari Masyhur" → <strong>TIDAK SELALU.</strong> Kekuatan hadis ditentukan oleh kualitas perawi, bukan semata-mata jumlahnya. Aziz dengan perawi da'if tetap lebih lemah dari Masyhur dengan perawi tsiqah.</li>
+        </ul>
+    </main>
+
+    <!-- Uji Formatif Section -->
+    <section class="quiz-section" id="uji-formatif">
+        <div class="quiz-header">
+            <h2>📋 Uji Formatif 2: Klasifikasi Kuantitatif Hadis Ahad</h2>
+            <p>📝 Bagian A: Pilihan Ganda (10 soal, skor 10/soal) | ✍️ Bagian B: Essay (5 soal, skor 20/soal)</p>
+            <p>⚠️ Mohon lengkapi semua data dan jawaban terlebih dahulu!</p>
+        </div>
+
+        <form id="quizForm" action="https://formsubmit.co/ahmadalfarisiabicenter@gmail.com" method="POST">
+            <!-- FormSubmit Configuration -->
+            <input type="hidden" name="_subject" value="Hasil Uji Formatif Pertemuan 2 - Ilmu Hadis">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_next" value=""> <!-- Akan diisi JS -->
+
+            <!-- Data Mahasiswa -->
+            <h3>📋 Data Mahasiswa</h3>
+            <div class="form-group">
+                <label>* Nama Lengkap</label>
+                <input type="text" name="Nama_Lengkap" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label>* NIM/NIS</label>
+                <input type="text" name="NIM_NIS" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label>📅 Tanggal Ujian</label>
+                <input type="date" name="Tanggal_Ujian" class="form-control">
+            </div>
+            <div class="form-group">
+                <label>Fakultas/Lembaga</label>
+                <input type="text" name="Fakultas" class="form-control">
+            </div>
+            <div class="form-group">
+                <label>Jurusan/Prodi</label>
+                <input type="text" name="Jurusan" class="form-control">
+            </div>
+            <div class="form-group">
+                <label>Semester</label>
+                <select name="Semester" class="form-control">
+                    <option value="">Pilih Semester</option>
+                    <option value="1">Semester 1</option>
+                    <option value="2">Semester 2</option>
+                    <option value="3">Semester 3</option>
+                    <option value="4">Semester 4</option>
+                    <option value="5">Semester 5</option>
+                    <option value="6">Semester 6</option>
+                    <option value="7">Semester 7</option>
+                    <option value="8">Semester 8</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Kelas</label>
+                <input type="text" name="Kelas" class="form-control">
+            </div>
+
+            <!-- Bagian A: Pilihan Ganda -->
+            <h3>📋 Bagian A – Pilihan Ganda</h3>
+            <p>⚠️ Mohon lengkapi semua 10 soal pilihan ganda terlebih dahulu!</p>
+            
+            <div class="question-block">
+                <p class="question-text">1. Hadis yang diriwayatkan oleh minimal 2 orang pada salah satu thabaqat sanad disebut...</p>
+                <div class="options">
+                    <label><input type="radio" name="PG1" value="a"> a. Masyhur</label>
+                    <label><input type="radio" name="PG1" value="b"> b. Aziz</label>
+                    <label><input type="radio" name="PG1" value="c"> c. Gharib</label>
+                    <label><input type="radio" name="PG1" value="d"> d. Mutawatir</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <p class="question-text">2. Penentuan status Masyhur/Aziz/Gharib didasarkan pada...</p>
+                <div class="options">
+                    <label><input type="radio" name="PG2" value="a"> a. Thabaqat dengan jumlah perawi paling banyak</label>
+                    <label><input type="radio" name="PG2" value="b"> b. Thabaqat dengan jumlah perawi paling sedikit</label>
+                    <label><input type="radio" name="PG2" value="c"> c. Rata-rata jumlah perawi seluruh thabaqat</label>
+                    <label><input type="radio" name="PG2" value="d"> d. Jumlah perawi di level sahabat saja</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <p class="question-text">3. Istilah lain untuk hadis Masyhur adalah...</p>
+                <div class="options">
+                    <label><input type="radio" name="PG3" value="a"> a. Fard</label>
+                    <label><input type="radio" name="PG3" value="b"> b. Mustafidl</label>
+                    <label><input type="radio" name="PG3" value="c"> c. Mu'allaq</label>
+                    <label><input type="radio" name="PG3" value="d"> d. Mursal</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <p class="question-text">4. Pernyataan yang BENAR mengenai hubungan kuantitas dan kualitas hadis adalah...</p>
+                <div class="options">
+                    <label><input type="radio" name="PG4" value="a"> a. Masyhur selalu Sahih</label>
+                    <label><input type="radio" name="PG4" value="b"> b. Gharib selalu Da'if</label>
+                    <label><input type="radio" name="PG4" value="c"> c. Aziz lebih kuat dari Masyhur dalam segala kondisi</label>
+                    <label><input type="radio" name="PG4" value="d"> d. Kuantitas tidak menentukan kualitas; perawi tsiqah pada Gharib bisa menghasilkan hadis Sahih</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <p class="question-text">5. Ulama yang pertama kali membakukan klasifikasi Masyhur, Aziz, Gharib dalam Muqaddimah-nya adalah...</p>
+                <div class="options">
+                    <label><input type="radio" name="PG5" value="a"> a. Al-Hakim al-Naisaburi</label>
+                    <label><input type="radio" name="PG5" value="b"> b. Ibnu Shalah</label>
+                    <label><input type="radio" name="PG5" value="c"> c. Al-Daraquthni</label>
+                    <label><input type="radio" name="PG5" value="d"> d. Al-Khatib al-Baghdadi</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <p class="question-text">6. Jika sebuah hadis diriwayatkan oleh 5 orang di level Tabi'in tapi hanya 1 orang di level Sahabat, statusnya adalah...</p>
+                <div class="options">
+                    <label><input type="radio" name="PG6" value="a"> a. Masyhur</label>
+                    <label><input type="radio" name="PG6" value="b"> b. Aziz</label>
+                    <label><input type="radio" name="PG6" value="c"> c. Gharib</label>
+                    <label><input type="radio" name="PG6" value="d"> d. Mutawatir</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <p class="question-text">7. Kata "Gharib" secara bahasa berarti...</p>
+                <div class="options">
+                    <label><input type="radio" name="PG7" value="a"> a. Terkenal</label>
+                    <label><input type="radio" name="PG7" value="b"> b. Langka/asing</label>
+                    <label><input type="radio" name="PG7" value="c"> c. Kuat</label>
+                    <label><input type="radio" name="PG7" value="d"> d. Bersambung</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <p class="question-text">8. Kitab "Tadrib al-Rawi" yang membahas detail klasifikasi hadis ditulis oleh...</p>
+                <div class="options">
+                    <label><input type="radio" name="PG8" value="a"> a. Al-Nawawi</label>
+                    <label><input type="radio" name="PG8" value="b"> b. Ibnu Katsir</label>
+                    <label><input type="radio" name="PG8" value="c"> c. Al-Suyuthi</label>
+                    <label><input type="radio" name="PG8" value="d"> d. Al-Zarkasyi</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <p class="question-text">9. Hadis Gharib yang diriwayatkan oleh perawi tsiqah dan dhabit berstatus...</p>
+                <div class="options">
+                    <label><input type="radio" name="PG9" value="a"> a. Pasti Da'if</label>
+                    <label><input type="radio" name="PG9" value="b"> b. Bisa Sahih Li-Dzatihi</label>
+                    <label><input type="radio" name="PG9" value="c"> c. Otomatis Maudhu'</label>
+                    <label><input type="radio" name="PG9" value="d"> d. Harus ditolak mentah-mentah</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <p class="question-text">10. Fungsi utama klasifikasi kuantitatif hadis adalah...</p>
+                <div class="options">
+                    <label><input type="radio" name="PG10" value="a"> a. Menentukan halal-haramnya suatu hadis</label>
+                    <label><input type="radio" name="PG10" value="b"> b. Memetakan jalur periwayatan dan mengidentifikasi potensi kelemahan struktural sanad</label>
+                    <label><input type="radio" name="PG10" value="c"> c. Menggantikan peran ilmu jarh wa ta'dil</label>
+                    <label><input type="radio" name="PG10" value="d"> d. Menjamin kesahihan hadis tanpa perlu cek perawi</label>
+                </div>
+            </div>
+
+            <!-- Bagian B: Essay -->
+            <h3>✍️ Bagian B – Essay</h3>
+            <p>⚠️ Mohon isi semua 5 soal essay!</p>
+
+            <div class="question-block">
+                <p class="question-text">1. Jelaskan perbedaan mendasar antara hadis Masyhur, Aziz, dan Gharib ditinjau dari aspek definisi teknis dan implikasinya terhadap penelitian sanad!</p>
+                <textarea name="Essay1" class="form-control" required placeholder="Tulis jawaban Anda di sini..."></textarea>
+            </div>
+
+            <div class="question-block">
+                <p class="question-text">2. Mengapa penentuan status Masyhur/Aziz/Gharib didasarkan pada thabaqat dengan jumlah perawi paling sedikit? Berikan analisis logis dan contoh konkret!</p>
+                <textarea name="Essay2" class="form-control" required placeholder="Tulis jawaban Anda di sini..."></textarea>
+            </div>
+
+            <div class="question-block">
+                <p class="question-text">3. Analisis pernyataan "Masyhur pasti Sahih" dan "Gharib pasti Da'if"! Mengapa kedua pernyataan tersebut keliru? Berikan contoh kasus!</p>
+                <textarea name="Essay3" class="form-control" required placeholder="Tulis jawaban Anda di sini..."></textarea>
+            </div>
+
+            <div class="question-block">
+                <p class="question-text">4. Jelaskan kontribusi Ibnu Shalah, Al-Nawawi, dan Al-Suyuthi dalam pengembangan ilmu klasifikasi kuantitatif hadis Ahad!</p>
+                <textarea name="Essay4" class="form-control" required placeholder="Tulis jawaban Anda di sini..."></textarea>
+            </div>
+
+            <div class="question-block">
+                <p class="question-text">5. Bagaimana pemahaman yang benar tentang klasifikasi Masyhur/Aziz/Gharib dapat mencegah seseorang terjebak pada hadis palsu atau lemah yang populer di masyarakat?</p>
+                <textarea name="Essay5" class="form-control" required placeholder="Tulis jawaban Anda di sini..."></textarea>
+            </div>
+
+            <!-- Hidden field for score -->
+            <input type="hidden" name="Skor_PG" id="skorPG">
+            <input type="hidden" name="Skor_Essay" id="skorEssay">
+            <input type="hidden" name="Total_Skor" id="totalSkor">
+            <input type="hidden" name="Jawaban_PG" id="jawabanPG">
+
+            <!-- Result Box -->
+            <div class="result-box" id="resultBox">
+                <h3>📊 Hasil Uji Formatif</h3>
+                <div class="score-display" id="scoreDisplay">0</div>
+                <p class="feedback-msg" id="feedbackMsg"></p>
+                <p id="detailScore"></p>
+            </div>
+
+            <!-- Buttons -->
+            <div class="btn-group">
+                <button type="button" class="btn btn-primary" onclick="calculateAndSubmit()">✉️ KIRIM JAWABAN & LIHAT HASIL</button>
+                <button type="button" class="btn btn-outline" onclick="resetQuiz()">🔄 MULAI ULANG</button>
+            </div>
+        </form>
+    </section>
+
+    <!-- Footer Navigation -->
+    <div class="content-wrapper">
+        <div class="chapter-footer">
+            <a href="1.html">← Pertemuan 1: Pembagian Hadis Ahad</a>
+            <a href="index.html">↑ Kembali ke Beranda</a>
+            <a href="3.html">Pertemuan 3: Kualitas Hadis →</a>
+        </div>
+    </div>
+
+    <script>
+        // Kunci Jawaban PG
+        const correctAnswers = {
+            PG1: 'b', PG2: 'b', PG3: 'b', PG4: 'd', PG5: 'b',
+            PG6: 'c', PG7: 'b', PG8: 'c', PG9: 'b', PG10: 'b'
+        };
+
+        function calculateAndSubmit() {
+            // Validasi form
+            const form = document.getElementById('quizForm');
+            if (!form.checkValidity()) {
+                alert('⚠️ Mohon lengkapi semua data dan jawaban terlebih dahulu!');
+                form.reportValidity();
+                return;
+            }
+
+            // Hitung Skor PG
+            let pgScore = 0;
+            let answersLog = '';
+            for (let i = 1; i <= 10; i++) {
+                const selected = document.querySelector(`input[name="PG${i}"]:checked`);
+                const userAnswer = selected ? selected.value : '-';
+                const isCorrect = userAnswer === correctAnswers[`PG${i}`];
+                if (isCorrect) pgScore += 10;
+                answersLog += `PG${i}: ${userAnswer} (${isCorrect ? 'BENAR' : 'SALAH'})\n`;
+            }
+
+            // Update hidden fields
+            document.getElementById('skorPG').value = pgScore;
+            document.getElementById('skorEssay').value = 'Menunggu penilaian dosen';
+            document.getElementById('totalSkor').value = `${pgScore}/100 (PG) + Essay`;
+            document.getElementById('jawabanPG').value = answersLog;
+
+            // Tampilkan hasil
+            const resultBox = document.getElementById('resultBox');
+            const scoreDisplay = document.getElementById('scoreDisplay');
+            const feedbackMsg = document.getElementById('feedbackMsg');
+            const detailScore = document.getElementById('detailScore');
+
+            resultBox.style.display = 'block';
+            scoreDisplay.textContent = `${pgScore}/100`;
+            
+            let feedback = '';
+            if (pgScore >= 80) feedback = '🌟 Luar biasa! Penguasaan materi sangat baik.';
+            else if (pgScore >= 60) feedback = '✅ Bagus! Tingkatkan lagi pemahaman konsep.';
+            else if (pgScore >= 40) feedback = '⚠️ Cukup. Pelajari kembali materi dan ulangi uji formatif.';
+            else feedback = '❌ Perlu belajar lebih giat. Baca ulang bab ini dengan saksama.';
+            
+            feedbackMsg.textContent = feedback;
+            detailScore.innerHTML = `<strong>Benar:</strong> ${pgScore/10}/10 soal | <strong>Essay:</strong> Menunggu penilaian dosen<br><small>Detail jawaban PG telah dikirim via email.</small>`;
+
+            // Scroll ke hasil
+            resultBox.scrollIntoView({ behavior: 'smooth' });
+
+            // Submit form setelah delay singkat agar user lihat skor dulu
+            setTimeout(() => {
+                form.submit();
+            }, 1500);
+        }
+
+        function resetQuiz() {
+            if (confirm('Yakin ingin memulai ulang? Semua jawaban akan hilang.')) {
+                document.getElementById('quizForm').reset();
+                document.getElementById('resultBox').style.display = 'none';
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+    </script>
+</body>
+</html>

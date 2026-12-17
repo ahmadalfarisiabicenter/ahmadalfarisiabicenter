@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pertemuan 4: Hadis Sahih - ILMU HADIS</title>
+    <style>
+        :root {
+            --primary-color: #1a5f2a; /* Hijau Pesantren */
+            --secondary-color: #d4af37; /* Emas */
+            --text-dark: #2c3e50;
+            --bg-light: #f8f9fa;
+            --white: #ffffff;
+            --border-color: #e0e0e0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        
+        body { line-height: 1.6; color: var(--text-dark); background-color: var(--bg-light); padding-bottom: 5rem; }
+
+        /* Navigation Bar for Chapter */
+        .chapter-nav { background: var(--primary-color); color: var(--white); padding: 1rem 0; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .nav-container { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 20px; }
+        .chapter-title { font-size: 1.1rem; font-weight: bold; }
+        .nav-links a { color: rgba(255,255,255,0.9); text-decoration: none; margin-left: 20px; font-size: 0.9rem; transition: 0.3s; }
+        .nav-links a:hover { color: var(--secondary-color); }
+
+        /* Main Content Layout */
+        .content-wrapper { max-width: 900px; margin: 3rem auto; padding: 0 20px; }
+        
+        h1 { font-size: 2.2rem; color: var(--primary-color); margin-bottom: 0.5rem; border-bottom: 3px solid var(--secondary-color); padding-bottom: 10px; display: inline-block; }
+        h2 { font-size: 1.6rem; color: var(--primary-color); margin-top: 2.5rem; margin-bottom: 1rem; }
+        h3 { font-size: 1.3rem; color: #444; margin-top: 2rem; margin-bottom: 0.8rem; }
+        p { margin-bottom: 1.2rem; text-align: justify; }
+
+        /* Special Boxes */
+        .hadith-box { background: #fffbeb; border-left: 5px solid var(--secondary-color); padding: 1.5rem; margin: 2rem 0; border-radius: 0 8px 8px 0; font-style: italic; }
+        .hadith-arab { font-family: 'Traditional Arabic', serif; font-size: 1.8rem; text-align: right; direction: rtl; margin-bottom: 0.5rem; color: var(--primary-color); }
+        
+        .info-box { background: #eef5f0; border: 1px solid #cde0d0; padding: 1.5rem; border-radius: 8px; margin: 2rem 0; }
+        .info-box strong { color: var(--primary-color); }
+
+        /* Tables */
+        table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; background: var(--white); border-radius: 8px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        th { background: var(--primary-color); color: var(--white); padding: 12px 15px; text-align: left; }
+        td { padding: 12px 15px; border-bottom: 1px solid var(--border-color); vertical-align: top; }
+        tr:last-child td { border-bottom: none; }
+        tr:nth-child(even) { background-color: #f9fdf9; }
+
+        /* Sanad Example */
+        .sanad-chain { background: #333; color: #fff; padding: 1.5rem; border-radius: 8px; font-family: monospace; font-size: 0.95rem; margin: 1.5rem 0; line-height: 2; }
+        .sanad-arrow { color: var(--secondary-color); margin: 0 5px; }
+
+        /* Quiz / Uji Formatif Section */
+        .quiz-section { margin-top: 4rem; background: var(--white); padding: 3rem; border-radius: 12px; box-shadow: 0 5px 25px rgba(0,0,0,0.08); border-top: 5px solid var(--primary-color); }
+        .quiz-header { text-align: center; margin-bottom: 2rem; }
+        .quiz-header h2 { border-bottom: none; margin-top: 0; }
+        
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; font-weight: bold; margin-bottom: 0.5rem; color: var(--primary-color); }
+        .form-control { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 6px; font-size: 1rem; transition: 0.3s; }
+        .form-control:focus { outline: none; border-color: var(--primary-color); box-shadow: 0 0 0 3px rgba(26, 95, 42, 0.1); }
+        select.form-control { appearance: none; background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e"); background-repeat: no-repeat; background-position: right 1rem center; background-size: 1em; }
+
+        .question-block { margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px dashed #ddd; }
+        .question-text { font-weight: 600; margin-bottom: 1rem; font-size: 1.05rem; }
+        .options label { display: block; padding: 10px; margin-bottom: 5px; cursor: pointer; border-radius: 6px; transition: 0.2s; }
+        .options label:hover { background: #f0f0f0; }
+        .options input[type="radio"] { margin-right: 10px; accent-color: var(--primary-color); }
+
+        textarea.form-control { min-height: 120px; resize: vertical; }
+
+        /* Buttons & Results */
+        .btn-group { display: flex; gap: 15px; flex-wrap: wrap; margin-top: 2rem; }
+        .btn { padding: 14px 28px; border: none; border-radius: 50px; font-weight: bold; cursor: pointer; transition: 0.3s; font-size: 1rem; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+        .btn-primary { background: var(--primary-color); color: white; }
+        .btn-primary:hover { background: #12421d; transform: translateY(-2px); }
+        .btn-secondary { background: var(--secondary-color); color: #000; }
+        .btn-secondary:hover { background: #b5952f; transform: translateY(-2px); }
+        .btn-outline { background: transparent; border: 2px solid var(--primary-color); color: var(--primary-color); }
+        .btn-outline:hover { background: var(--primary-color); color: white; }
+
+        .result-box { display: none; background: #eef5f0; padding: 2rem; border-radius: 8px; margin-top: 2rem; text-align: center; border: 2px solid var(--primary-color); }
+        .score-display { font-size: 3rem; font-weight: bold; color: var(--primary-color); margin: 1rem 0; }
+        .feedback-msg { font-size: 1.1rem; color: #555; margin-bottom: 1.5rem; }
+
+        /* Footer Navigation */
+        .chapter-footer { margin-top: 4rem; padding-top: 2rem; border-top: 1px solid #ddd; display: flex; justify-content: space-between; }
+        .chapter-footer a { text-decoration: none; color: var(--primary-color); font-weight: bold; display: flex; align-items: center; gap: 8px; transition: 0.3s; }
+        .chapter-footer a:hover { color: var(--secondary-color); }
+
+        @media (max-width: 768px) {
+            .content-wrapper { padding: 0 15px; margin: 2rem auto; }
+            h1 { font-size: 1.8rem; }
+            .quiz-section { padding: 1.5rem; }
+            .btn-group { flex-direction: column; }
+            .btn { width: 100%; }
+            .chapter-footer { flex-direction: column; gap: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Chapter Navigation -->
+    <nav class="chapter-nav">
+        <div class="nav-container">
+            <div class="chapter-title">ILMU HADIS | Pertemuan 4</div>
+            <div class="nav-links">
+                <a href="index.html">🏠 Beranda</a>
+                <a href="#materi">📖 Materi</a>
+                <a href="#uji-formatif">✍️ Uji Formatif</a>
+                <a href="5.html">Pertemuan 5 →</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="content-wrapper" id="materi">
+        <h1>Hadis Sahih: Standar Emas Maqbul</h1>
+        <p style="font-size: 1.1rem; color: #666; margin-top: -0.5rem;">Pengertian, Lima Syarat Mutlak, dan Macam-Macam Kesahihan</p>
+
+        <div class="hadith-box">
+            <div class="hadith-arab">إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى</div>
+            <p><strong>HR. Bukhari & Muslim</strong><br>
+            "Sesungguhnya setiap amal tergantung pada niatnya..."<br>
+            <em>Hadis ini adalah contoh klasik hadis Sahih Li-Dzatihi yang menjadi poros agama Islam. Ia memenuhi kelima syarat kesahihan secara sempurna dan diriwayatkan melalui jalur-jalur mutawatir.</em></p>
+        </div>
+
+        <h2>1. Pendahuluan: Mengapa Sahih Adalah Puncak?</h2>
+        <p>Dalam hierarki hadis Maqbul, <strong>Sahih</strong> menempati posisi tertinggi. Sebuah hadis dinyatakan Sahih bukan karena popularitasnya atau banyaknya perawi, melainkan karena ia telah lolos dari uji ketat terhadap lima kriteria fundamental yang dirumuskan oleh para imam hadis. Memahami definisi dan syarat-syarat Sahih adalah kompetensi inti bagi siapa saja yang ingin membedakan antara sunnah yang autentik dengan riwayat yang lemah.</p>
+        
+        <p>Kesalahan dalam menetapkan status Sahih dapat berakibat fatal: menganggap hadis Da'if sebagai Sahih berarti menyandarkan sesuatu kepada Nabi SAW yang tidak pernah beliau ucapkan. Sebaliknya, menolak hadis Sahih berarti mengabaikan sumber hukum kedua setelah Al-Quran. Oleh karena itu, ketelitian dalam menerapkan lima syarat ini adalah bentuk tanggung jawab ilmiah dan religius.</p>
+
+        <h2>2. Definisi Teknis Hadis Sahih</h2>
+        <p>Menurut Ibnu Shalah dan jumhur ulama Mustalahul Hadis, <strong>Hadis Sahih Li-Dzatihi</strong> didefinisikan sebagai:</p>
+        <blockquote style="background:#f9f9f9; padding:1.5rem; border-left:4px solid var(--primary-color); margin:1.5rem 0; font-style:italic;">
+            "Hadis yang sanadnya bersambung, diriwayatkan oleh perawi yang adil dan dhabit (kuat hafalannya) dari awal hingga akhir sanad, tidak syadz (janggal), dan tidak berillat (cacat tersembunyi)."
+        </blockquote>
+        <p>Definisi ini mengandung lima unsur yang harus terpenuhi secara simultan. Jika satu saja gugur, status Sahih Li-Dzatihi hilang dan hadis tersebut turun derajatnya menjadi Hasan atau Da'if.</p>
+
+        <h2>3. Lima Syarat Mutlak Hadis Sahih Li-Dzatihi</h2>
+        <p>Berikut adalah penjabaran detail kelima syarat yang menjadi standar emas kesahihan:</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 25%;">Syarat</th>
+                    <th>Definisi & Indikator</th>
+                    <th>Akibat Jika Gugur</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>1. Ittishal al-Sanad</strong><br>(Sanad Bersambung)</td>
+                    <td>Setiap perawi dalam rantai sanad harus menerima hadis secara langsung (talaqqi) dari guru sebelumnya, tanpa ada yang terlewat, baik di awal, tengah, maupun akhir sanad.</td>
+                    <td>Jika terputus → Mursal, Munqathi', Mu'dlal, atau Mu'allaq (semua Mardud).</td>
+                </tr>
+                <tr>
+                    <td><strong>2. 'Adalah al-Rawi</strong><br>(Perawi Adil)</td>
+                    <td>Perawi harus muslim, baligh, berakal, tidak fasik (tidak melakukan dosa besar atau terus-menerus dosa kecil), dan menjaga muruah (kehormatan diri). Keadilan bersifat subjektif namun dinilai berdasarkan reputasi di kalangan ulama jarh wa ta'dil.</td>
+                    <td>Jika tidak adil → Matruk, Munkar, atau Maudhu' (Mardud).</td>
+                </tr>
+                <tr>
+                    <td><strong>3. Dhabt al-Rawi</strong><br>(Perawi Dhabit/Kuat Hafalan)</td>
+                    <td>Perawi harus memiliki hafalan yang akurat (dhabit shadr) atau catatan yang terjaga (dhabit kitab) sehingga riwayatnya sesuai persis dengan apa yang didengar dari guru. Tidak boleh sering salah, lupa, atau wahm (berprasangka).</td>
+                    <td>Jika dhabit kurang sempurna → Hasan Li-Dzatihi. Jika sangat buruk → Da'if/Munkar.</td>
+                </tr>
+                <tr>
+                    <td><strong>4. Ghairu Syadz</strong><br>(Tidak Janggal)</td>
+                    <td>Riwayat perawi tsiqah tidak boleh bertentangan dengan riwayat perawi lain yang lebih tsiqah atau lebih banyak jumlahnya. Jika bertentangan, riwayat yang lebih kuat disebut Mahfuzh, sedangkan yang lemah disebut Syadz.</td>
+                    <td>Jika Syadz → Mardud (meski perawinya tsiqah).</td>
+                </tr>
+                <tr>
+                    <td><strong>5. Ghairu Mu'allal</strong><br>(Tidak Berillat)</td>
+                    <td>Tidak terdapat cacat tersembunyi (illat) yang merusak kesahihan sanad atau matan, meskipun secara zahir tampak sahih. Illat hanya bisa diketahui oleh ulama tingkat tinggi (mujtahid fil-hadis) melalui komparasi berbagai jalur periwayatan.</td>
+                    <td>Jika berillat → Ma'lul (Mardud).</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="info-box">
+            <strong>💡 Catatan Kritis:</strong> Kelima syarat ini bersifat <strong>kumulatif</strong>. Artinya, semua harus terpenuhi sekaligus. Seorang perawi bisa saja adil dan dhabit, tetapi jika sanadnya terputus atau riwayatnya syadz, hadis tetap tidak bisa disebut Sahih Li-Dzatihi.
+        </div>
+
+        <h2>4. Macam-Macam Hadis Sahih</h2>
+        <p>Selain Sahih Li-Dzatihi (yang memenuhi 5 syarat secara intrinsik), terdapat juga kategori Sahih yang naik derajat karena faktor eksternal:</p>
+        
+        <h3>A. Sahih Li-Ghairihi (Sahih Karena Faktor Luar)</h3>
+        <p>Asalnya adalah <strong>Hasan Li-Dzatihi</strong> (perawinya kurang sempurna dhabit-nya), namun karena adanya jalur periwayatan lain yang menguatkan (mutabi' atau syahid), maka derajatnya naik menjadi Sahih. Kekuatan tambahan dari jalur lain menutupi kekurangan dhabit perawi asli.</p>
+
+        <h3>B. Sahihain vs Ahad Sahih</h3>
+        <ul>
+            <li><strong>Sahihain:</strong> Hadis yang diriwayatkan oleh Imam Bukhari DAN Imam Muslim secara bersamaan. Ini adalah tingkatan tertinggi dalam literatur hadis.</li>
+            <li><strong>Sahih Bukhari saja / Sahih Muslim saja:</strong> Tingkatan kedua tertinggi.</li>
+            <li><strong>Sahih menurut syarat Bukhari/Muslim:</strong> Perawinya memenuhi kriteria Bukhari/Muslim, tapi hadis tersebut tidak termuat dalam kitab mereka.</li>
+            <li><strong>Sahih selain keduanya:</strong> Diriwayatkan oleh Abu Dawud, Tirmidzi, Nasa'i, Ibnu Majah, dll., dengan sanad yang memenuhi 5 syarat.</li>
+        </ul>
+
+        <h2>5. Ilustrasi Sanad Sahih Konkret</h2>
+        <p>Berikut adalah visualisasi sanad hadis Sahih Li-Dzatihi yang memenuhi kelima syarat:</p>
+        
+        <div class="sanad-chain">
+            CONTOH SANAD SAHIH LI-DZATIHI:<br><br>
+            Al-Bukhari ← Muhammad bin Yusuf ← Sufyan ats-Tsauri ← Mansur ← Ibrahim an-Nakha'i ← Alqamah ← Abdullah bin Mas'ud ← Nabi SAW<br><br>
+            ✅ Ittishal: Semua perawi bertemu langsung<br>
+            ✅ 'Adalah: Semua perawi dikenal sebagai imam hadis yang adil<br>
+            ✅ Dhabt: Semua perawi terkenal kuat hafalannya<br>
+            ✅ Ghairu Syadz: Tidak bertentangan dengan riwayat lain<br>
+            ✅ Ghairu Mu'allal: Tidak ditemukan illat oleh para kritikus
+        </div>
+
+        <h2>6. Dalil dan Referensi Pendukung</h2>
+        <p>Kriteria kesahihan ini bersumber dari karya-karya otoritatif:</p>
+        <ul>
+            <li><strong>Ar-Ramahurmuzi (w. 360 H)</strong> dalam <em>Al-Muhaddits al-Fashil</em>: Peletak dasar ilmu jarh wa ta'dil.</li>
+            <li><strong>Al-Hakim al-Naisaburi (w. 405 H)</strong> dalam <em>Ma'rifah Ulum al-Hadits</em>: Merumuskan standar kesahihan yang kemudian disempurnakan.</li>
+            <li><strong>Ibnu Shalah (w. 643 H)</strong> dalam <em>Muqaddimah</em>: Membakukan definisi Sahih yang menjadi rujukan universal hingga kini.</li>
+            <li><strong>Al-Nawawi (w. 676 H)</strong> dalam <em>Taqrib al-Taisir</em>: Menyederhanakan dan memperjelas lima syarat Sahih untuk memudahkan pelajar.</li>
+        </ul>
+    </main>
+
+    <!-- Uji Formatif Section -->
+    <section class="quiz-section" id="uji-formatif">
+        <div class="quiz-header">
+            <h2>📋 Uji Formatif 4: Hadis Sahih</h2>
+            <p>📝 Bagian A: Pilihan Ganda (10 soal, skor 10/soal) | ✍️ Bagian B: Essay (5 soal, skor 20/soal)</p>
+            <p>⚠️ Mohon lengkapi semua data dan jawaban terlebih dahulu!</p>
+        </div>
+
+        <form id="quizForm" action="https://formsubmit.co/ahmadalfarisiabicenter@gmail.com" method="POST">
+            <!-- FormSubmit Configuration -->
+            <input type="hidden" name="_subject" value="Hasil Uji Formatif Pertemuan 4 - Ilmu Hadis">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_next" value="">
+
+            <!-- Data Mahasiswa -->
+            <h3>📋 Data Mahasiswa</h3>
+            <div class="form-group">
+                <label>* Nama Lengkap</label>
+                <input type="text" name="Nama_Lengkap" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label>* NIM/NIS</label>
+                <input type="text" name="NIM_NIS" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label>📅 Tanggal Ujian</label>
+                <input type="date" name="Tanggal_Ujian" class="form-control">
+            </div>
+            <div class="form-group">
+                <label>Fakultas/Lembaga</label>
+                <input type="text" name="Fakultas" class="form-control">
+            </div>
+            <div class="form-group">
+                <label>Jurusan/Prodi</label>
+                <input type="text" name="Jurusan" class="form-control">
+            </div>
+            <div class="form-group">
+                <label>Semester</label>
+                <select name="Semester" class="form-control">
+                    <option value="">Pilih Semester</option>
+                    <option value="1">Semester 1</option>
+                    <option value="2">Semester 2</option>
+                    <option value="3">Semester 3</option>
+                    <option value="4">Semester 4</option>
+                    <option value="5">Semester 5</option>
+                    <option value="6">Semester 6</option>
+                    <option value="7">Semester 7</option>
+                    <option value="8">Semester 8</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Kelas</label>
+                <input type="text" name="Kelas" class="form-control">
+            </div>
+
+            <!-- Bagian A: Pilihan Ganda -->
+            <h3>📋 Bagian A – Pilihan Ganda</h3>
+            <p>⚠️ Mohon lengkapi semua 10 soal pilihan ganda terlebih dahulu!</p>
+            
+            <div class="question-block">
+                <p class="question-text">1. Hadis Sahih Li-Dzatihi harus memenuhi berapa syarat mutlak?</p>
+                <div class="options">
+                    <label><input type="radio" name="PG1" value="a"> a. 3 syarat</label>
+                    <label><input type="radio" name="PG1" value="b"> b. 4 syarat</label>
+                    <label><input type="radio" name="PG1" value="c"> c. 5 syarat</label>
+                    <label><input type="radio" name="PG1" value="d"> d. 6 syarat</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <p class="question-text">2. Yang BUKAN termasuk lima syarat hadis Sahih adalah...</p>
+                <div class="options">
+                    <label><input type="radio" name="PG2" value="a"> a. Sanad bersambung</label>
+                    <label><input type="radio" name="PG2" value="b"> b. Perawi adil</label>
+                    <label><input type="radio" name="PG2" value="c"> c. Diriwayatkan minimal 3 orang</label>
+                    <label><input type="radio" name="PG2" value="d"> d. Tidak syadz dan tidak berillat</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <p class="question-text">3. Istilah "Dhabt" dalam syarat hadis Sahih merujuk pada...</p>
+                <div class="options">
+                    <label><input type="radio" name="PG3" value="a"> a. Keadilan moral perawi</label>
+                    <label><input type="radio" name="PG3" value="b"> b. Kekuatan hafalan dan akurasi riwayat perawi</label>
+                    <label><input type="radio" name="PG3" value="c"> c. Ketersambungan sanad</label>
+                    <label><input type="radio" name="PG3" value="d"> d. Popularitas perawi</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <p class="question-text">4. Hadis Sahih Li-Ghairihi asalnya adalah...</p>
+                <div class="options">
+                    <label><input type="radio" name="PG4" value="a"> a. Sahih Li-Dzatihi</label>
+                    <label><input type="radio" name="PG4" value="b"> b. Hasan Li-Dzatihi</label>
+                    <label><input type="radio" name="PG4" value="c"> c. Da'if ringan</label>
+                    <label><input type="radio" name="PG4" value="d"> d. Maudhu'</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <p class="question-text">5. "Syadz" dalam istilah hadis berarti...</p>
+                <div class="options">
+                    <label><input type="radio" name="PG5" value="a"> a. Sanad terputus</label>
+                    <label><input type="radio" name="PG5" value="b"> b. Riwayat tsiqah bertentangan dengan yang lebih tsiqah/banyak</label>
+                    <label><input type="radio" name="PG5" value="c"> c. Perawi tidak adil</label>
+                    <label><input type="radio" name="PG5" value="d"> d. Hadis populer</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <p class="question-text">6. Tingkatan hadis Sahih tertinggi adalah...</p>
+                <div class="options">
+                    <label><input type="radio" name="PG6" value="a"> a. Sahih menurut syarat Bukhari</label>
+                    <label><input type="radio" name="PG6" value="b"> b. Sahihain (Bukhari & Muslim)</label>
+                    <label><input type="radio" name="PG6" value="c"> c. Sahih Muslim saja</label>
+                    <label><input type="radio" name="PG6" value="d"> d. Sahih Abu Dawud</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <p class="question-text">7. "Illat" dalam hadis Sahih adalah...</p>
+                <div class="options">
+                    <label><input type="radio" name="PG7" value="a"> a. Penyakit fisik perawi</label>
+                    <label><input type="radio" name="PG7" value="b"> b. Cacat tersembunyi yang merusak kesahihan meski zahir tampak sahih</label>
+                    <label><input type="radio" name="PG7" value="c"> c. Kesalahan penulisan kitab</label>
+                    <label><input type="radio" name="PG7" value="d"> d. Perbedaan lafazh antar periwayat</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <p class="question-text">8. Ulama yang membakukan definisi 5 syarat hadis Sahih dalam Muqaddimah-nya adalah...</p>
+                <div class="options">
+                    <label><input type="radio" name="PG8" value="a"> a. Al-Bukhari</label>
+                    <label><input type="radio" name="PG8" value="b"> b. Al-Nawawi</label>
+                    <label><input type="radio" name="PG8" value="c"> c. Ibnu Shalah</label>
+                    <label><input type="radio" name="PG8" value="d"> d. Al-Suyuthi</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <p class="question-text">9. Jika sebuah hadis sanadnya bersambung, perawinya adil dan dhabit, tidak syadz, tapi berillat, maka statusnya...</p>
+                <div class="options">
+                    <label><input type="radio" name="PG9" value="a"> a. Sahih Li-Dzatihi</label>
+                    <label><input type="radio" name="PG9" value="b"> b. Hasan Li-Dzatihi</label>
+                    <label><input type="radio" name="PG9" value="c"> c. Ma'lul (Mardud)</label>
+                    <label><input type="radio" name="PG9" value="d"> d. Sahih Li-Ghairihi</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <p class="question-text">10. Faktor yang menaikkan derajat Hasan Li-Dzatihi menjadi Sahih Li-Ghairihi adalah...</p>
+                <div class="options">
+                    <label><input type="radio" name="PG10" value="a"> a. Banyaknya jumlah perawi</label>
+                    <label><input type="radio" name="PG10" value="b"> b. Adanya jalur penguat (mutabi'/syahid)</label>
+                    <label><input type="radio" name="PG10" value="c"> c. Popularitas hadis di masyarakat</label>
+                    <label><input type="radio" name="PG10" value="d"> d. Dimasukkan dalam Shahih Bukhari</label>
+                </div>
+            </div>
+
+            <!-- Bagian B: Essay -->
+            <h3>✍️ Bagian B – Essay</h3>
+            <p>⚠️ Mohon isi semua 5 soal essay!</p>
+
+            <div class="question-block">
+                <p class="question-text">1. Jelaskan secara rinci kelima syarat hadis Sahih Li-Dzatihi! Mengapa kelima syarat ini harus terpenuhi secara simultan dan tidak boleh ada yang gugur?</p>
+                <textarea name="Essay1" class="form-control" required placeholder="Tulis jawaban Anda di sini..."></textarea>
+            </div>
+
+            <div class="question-block">
+                <p class="question-text">2. Apa perbedaan mendasar antara Sahih Li-Dzatihi dan Sahih Li-Ghairihi? Berikan analisis tentang bagaimana jalur penguat dapat menutupi kekurangan dhabit perawi!</p>
+                <textarea name="Essay2" class="form-control" required placeholder="Tulis jawaban Anda di sini..."></textarea>
+            </div>
+
+            <div class="question-block">
+                <p class="question-text">3. Analisis konsep "Syadz" dan "Illat"! Mengapa kedua cacat ini bisa menggugurkan status Sahih meskipun perawinya tsiqah dan sanadnya bersambung? Berikan contoh hipotetis!</p>
+                <textarea name="Essay3" class="form-control" required placeholder="Tulis jawaban Anda di sini..."></textarea>
+            </div>
+
+            <div class="question-block">
+                <p class="question-text">4. Jelaskan hierarki tingkatan hadis Sahih (Sahihain, Sahih Bukhari/Muslim saja, Sahih menurut syarat keduanya, dll.)! Mengapa Sahihain dianggap sebagai puncak kesahihan?</p>
+                <textarea name="Essay4" class="form-control" required placeholder="Tulis jawaban Anda di sini..."></textarea>
+            </div>
+
+            <div class="question-block">
+                <p class="question-text">5. Bagaimana pemahaman yang benar tentang lima syarat Sahih dapat mencegah seseorang dari terjebak pada hadis palsu yang diklaim "shahih" oleh oknum tertentu di media sosial?</p>
+                <textarea name="Essay5" class="form-control" required placeholder="Tulis jawaban Anda di sini..."></textarea>
+            </div>
+
+            <!-- Hidden field for score -->
+            <input type="hidden" name="Skor_PG" id="skorPG">
+            <input type="hidden" name="Skor_Essay" id="skorEssay">
+            <input type="hidden" name="Total_Skor" id="totalSkor">
+            <input type="hidden" name="Jawaban_PG" id="jawabanPG">
+
+            <!-- Result Box -->
+            <div class="result-box" id="resultBox">
+                <h3>📊 Hasil Uji Formatif</h3>
+                <div class="score-display" id="scoreDisplay">0</div>
+                <p class="feedback-msg" id="feedbackMsg"></p>
+                <p id="detailScore"></p>
+            </div>
+
+            <!-- Buttons -->
+            <div class="btn-group">
+                <button type="button" class="btn btn-primary" onclick="calculateAndSubmit()">✉️ KIRIM JAWABAN & LIHAT HASIL</button>
+                <button type="button" class="btn btn-outline" onclick="resetQuiz()">🔄 MULAI ULANG</button>
+            </div>
+        </form>
+    </section>
+
+    <!-- Footer Navigation -->
+    <div class="content-wrapper">
+        <div class="chapter-footer">
+            <a href="3.html">← Pertemuan 3: Maqbul & Mardud</a>
+            <a href="index.html">↑ Kembali ke Beranda</a>
+            <a href="5.html">Pertemuan 5: Hadis Hasan →</a>
+        </div>
+    </div>
+
+    <script>
+        // Kunci Jawaban PG
+        const correctAnswers = {
+            PG1: 'c', PG2: 'c', PG3: 'b', PG4: 'b', PG5: 'b',
+            PG6: 'b', PG7: 'b', PG8: 'c', PG9: 'c', PG10: 'b'
+        };
+
+        function calculateAndSubmit() {
+            // Validasi form
+            const form = document.getElementById('quizForm');
+            if (!form.checkValidity()) {
+                alert('⚠️ Mohon lengkapi semua data dan jawaban terlebih dahulu!');
+                form.reportValidity();
+                return;
+            }
+
+            // Hitung Skor PG
+            let pgScore = 0;
+            let answersLog = '';
+            for (let i = 1; i <= 10; i++) {
+                const selected = document.querySelector(`input[name="PG${i}"]:checked`);
+                const userAnswer = selected ? selected.value : '-';
+                const isCorrect = userAnswer === correctAnswers[`PG${i}`];
+                if (isCorrect) pgScore += 10;
+                answersLog += `PG${i}: ${userAnswer} (${isCorrect ? 'BENAR' : 'SALAH'})\n`;
+            }
+
+            // Update hidden fields
+            document.getElementById('skorPG').value = pgScore;
+            document.getElementById('skorEssay').value = 'Menunggu penilaian dosen';
+            document.getElementById('totalSkor').value = `${pgScore}/100 (PG) + Essay`;
+            document.getElementById('jawabanPG').value = answersLog;
+
+            // Tampilkan hasil
+            const resultBox = document.getElementById('resultBox');
+            const scoreDisplay = document.getElementById('scoreDisplay');
+            const feedbackMsg = document.getElementById('feedbackMsg');
+            const detailScore = document.getElementById('detailScore');
+
+            resultBox.style.display = 'block';
+            scoreDisplay.textContent = `${pgScore}/100`;
+            
+            let feedback = '';
+            if (pgScore >= 80) feedback = '🌟 Luar biasa! Penguasaan materi Sahih sangat baik.';
+            else if (pgScore >= 60) feedback = '✅ Bagus! Tingkatkan lagi pemahaman 5 syarat Sahih.';
+            else if (pgScore >= 40) feedback = '⚠️ Cukup. Pelajari kembali materi dan ulangi uji formatif.';
+            else feedback = '❌ Perlu belajar lebih giat. Baca ulang bab Sahih dengan saksama.';
+            
+            feedbackMsg.textContent = feedback;
+            detailScore.innerHTML = `<strong>Benar:</strong> ${pgScore/10}/10 soal | <strong>Essay:</strong> Menunggu penilaian dosen<br><small>Detail jawaban PG telah dikirim via email.</small>`;
+
+            // Scroll ke hasil
+            resultBox.scrollIntoView({ behavior: 'smooth' });
+
+            // Submit form setelah delay singkat agar user lihat skor dulu
+            setTimeout(() => {
+                form.submit();
+            }, 1500);
+        }
+
+        function resetQuiz() {
+            if (confirm('Yakin ingin memulai ulang? Semua jawaban akan hilang.')) {
+                document.getElementById('quizForm').reset();
+                document.getElementById('resultBox').style.display = 'none';
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+    </script>
+</body>
+</html>
