@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ILMU HADIS - Ahmad Alfarisi</title>
+    <style>
+        :root {
+            --primary-color: #1a5f2a; /* Hijau Pesantren */
+            --secondary-color: #d4af37; /* Emas */
+            --text-dark: #2c3e50;
+            --bg-light: #f8f9fa;
+            --white: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        
+        body { line-height: 1.6; color: var(--text-dark); background-color: var(--bg-light); }
+
+        /* Navigation */
+        nav { background: var(--primary-color); padding: 1rem 0; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .nav-container { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 20px; }
+        .logo { color: var(--white); font-size: 1.5rem; font-weight: bold; text-decoration: none; }
+        .nav-links a { color: rgba(255,255,255,0.8); text-decoration: none; margin-left: 20px; transition: 0.3s; font-size: 0.95rem; }
+        .nav-links a:hover { color: var(--secondary-color); }
+
+        /* Hero Section */
+        .hero { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; padding: 5rem 2rem; background: linear-gradient(135deg, #fff 0%, #eef5f0 100%); gap: 4rem; max-width: 1200px; margin: 0 auto; }
+        .book-mockup { flex: 1; min-width: 300px; max-width: 400px; text-align: center; perspective: 1000px; }
+        .book-cover-img { width: 100%; height: auto; border-radius: 5px; box-shadow: 10px 10px 30px rgba(0,0,0,0.2); transform: rotateY(-10deg); transition: transform 0.5s ease; }
+        .book-cover-img:hover { transform: rotateY(0deg) scale(1.02); }
+        
+        .hero-content { flex: 1; min-width: 300px; max-width: 600px; }
+        .hero-content h1 { font-size: 3rem; color: var(--primary-color); margin-bottom: 0.5rem; line-height: 1.2; }
+        .hero-content .subtitle { font-size: 1.2rem; color: #555; margin-bottom: 1.5rem; font-style: italic; }
+        .hero-content p { margin-bottom: 2rem; font-size: 1.05rem; color: #444; }
+        .btn-group { display: flex; gap: 15px; flex-wrap: wrap; }
+        .btn { padding: 12px 25px; border-radius: 50px; text-decoration: none; font-weight: bold; transition: all 0.3s; display: inline-block; }
+        .btn-primary { background: var(--primary-color); color: var(--white); border: 2px solid var(--primary-color); }
+        .btn-primary:hover { background: #12421d; border-color: #12421d; }
+        .btn-outline { background: transparent; color: var(--primary-color); border: 2px solid var(--primary-color); }
+        .btn-outline:hover { background: var(--primary-color); color: var(--white); }
+
+        /* Author Section */
+        .author-section { background: var(--white); padding: 4rem 2rem; text-align: center; }
+        .author-card { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 2rem; }
+        .author-photo { width: 180px; height: 180px; border-radius: 50%; object-fit: cover; border: 5px solid var(--secondary-color); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .author-details h2 { color: var(--primary-color); margin-bottom: 0.5rem; }
+        .homebase-tag { display: inline-block; background: #eee; padding: 5px 15px; border-radius: 20px; font-size: 0.9rem; color: #666; margin-bottom: 1rem; }
+        .author-bio { text-align: left; max-width: 600px; margin: 0 auto; color: #555; }
+
+        /* Curriculum / Table Section */
+        .curriculum { padding: 5rem 2rem; max-width: 1000px; margin: 0 auto; }
+        .section-title { text-align: center; margin-bottom: 3rem; color: var(--primary-color); font-size: 2rem; }
+        .meeting-table { width: 100%; border-collapse: collapse; background: var(--white); border-radius: 10px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.05); }
+        .meeting-table th { background: var(--primary-color); color: var(--white); padding: 1.2rem; text-align: left; font-weight: 600; }
+        .meeting-table td { padding: 1.2rem; border-bottom: 1px solid #eee; vertical-align: middle; }
+        .meeting-table tr:last-child td { border-bottom: none; }
+        .meeting-table tr:hover { background-color: #f9fdf9; }
+        
+        .link-meeting { color: var(--primary-color); text-decoration: none; font-weight: bold; display: flex; align-items: center; gap: 8px; transition: 0.2s; }
+        .link-meeting:hover { color: var(--secondary-color); transform: translateX(5px); }
+        .link-meeting::after { content: "→"; font-size: 1.2rem; }
+        
+        .badge-uts { background: #e74c3c; color: white; padding: 6px 15px; border-radius: 20px; font-size: 0.85rem; font-weight: bold; letter-spacing: 1px; }
+        .topic-desc { font-size: 0.95rem; color: #666; margin-top: 5px; display: block; }
+
+        /* CTA & Footer */
+        .cta-section { background: var(--primary-color); color: var(--white); text-align: center; padding: 5rem 2rem; }
+        .cta-section h2 { margin-bottom: 1rem; }
+        .btn-respon { background: var(--secondary-color); color: #000; padding: 15px 35px; border-radius: 50px; text-decoration: none; font-weight: bold; font-size: 1.1rem; display: inline-block; margin-top: 1.5rem; transition: 0.3s; }
+        .btn-respon:hover { background: #b5952f; transform: translateY(-3px); }
+
+        footer { background: #111; color: #888; text-align: center; padding: 2rem; font-size: 0.9rem; }
+        footer p { margin-bottom: 0.5rem; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero { flex-direction: column-reverse; text-align: center; padding: 3rem 1.5rem; }
+            .hero-content h1 { font-size: 2.2rem; }
+            .btn-group { justify-content: center; }
+            .author-card { flex-direction: column; }
+            .meeting-table th, .meeting-table td { padding: 1rem; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigasi -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">ILMU HADIS</a>
+            <div class="nav-links">
+                <a href="#about">Tentang Buku</a>
+                <a href="#author">Penulis</a>
+                <a href="#curriculum">Materi</a>
+                <a href="#respon">Respon</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="about">
+        <div class="hero-content">
+            <h1>ILMU HADIS</h1>
+            <p class="subtitle">Panduan Komprehensif Mustalahul Hadis: Dari Klasifikasi hingga Analisis Kualitas Sanad</p>
+            <p>Buku ini dirancang untuk membimbing santri dan mahasiswa dalam memahami fondasi ilmu hadis. Disusun secara sistematis dalam 7 pertemuan intensif, materi mencakup pembagian hadis Ahad, kriteria Sahih dan Hasan, serta metodologi evaluasi kuat-lemahnya sebuah riwayat.</p>
+            <div class="btn-group">
+                <a href="#curriculum" class="btn btn-primary">Lihat Daftar Pertemuan</a>
+                <a href="#respon" class="btn btn-outline">Hubungi Penulis</a>
+            </div>
+        </div>
+        <div class="book-mockup">
+            <!-- SCRIPT COVER BUKU: Ganti file 'cover-buku.png' di folder yang sama -->
+            <img src="cover-buku.png" alt="Cover Buku Ilmu Hadis" class="book-cover-img" onerror="this.src='https://via.placeholder.com/400x600/1a5f2a/ffffff?text=ILMU+HADIS\nAhmad+Alfarisi'">
+        </div>
+    </section>
+
+    <!-- Author Section -->
+    <section class="author-section" id="author">
+        <div class="author-card">
+            <!-- SCRIPT FOTO PENULIS: Ganti file 'photo-penulis.jpg' di folder yang sama -->
+            <img src="photo-penulis.jpg" alt="Ahmad Alfarisi" class="author-photo" onerror="this.src='https://via.placeholder.com/200/d4af37/ffffff?text=Foto+Penulis'">
+            <div class="author-details">
+                <h2>Ahmad Alfarisi</h2>
+                <span class="homebase-tag">🏛️ PONDOK PESANTREN ABI CENTER</span>
+                <div class="author-bio">
+                    <p>Seorang akademisi dan praktisi pendidikan Islam yang berfokus pada kajian hadis dan literasi keislaman. Dengan pengalaman mengajar di Pondok Pesantren Abi Center, beliau meramu kurikulum yang tidak hanya teoritis tetapi juga aplikatif bagi generasi muda.</p>
+                    <br>
+                    <p><strong>Email:</strong> ahmadalfarisiabicenter@gmail.com</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Curriculum Section -->
+    <section class="curriculum" id="curriculum">
+        <h2 class="section-title">Silabus Pembelajaran (7 Pertemuan)</h2>
+        <table class="meeting-table">
+            <thead>
+                <tr>
+                    <th style="width: 25%;">Pertemuan</th>
+                    <th>Topik & Pengayaan Materi</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><a href="1.html" target="_blank" class="link-meeting">Pertemuan 1</a></td>
+                    <td>
+                        <strong>Pembagian Hadis Ahad</strong>
+                        <span class="topic-desc">Memahami definisi Hadis Ahad ditinjau dari kuantitas perawi (jumlah sanad) serta tinjauan awal mengenai implikasi kuat-lemahnya terhadap derajat hadis.</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td><a href="2.html" target="_blank" class="link-meeting">Pertemuan 2</a></td>
+                    <td>
+                        <strong>Klasifikasi Kuantitatif: Masyhur, Aziz, Gharib</strong>
+                        <span class="topic-desc">Pendalaman spesifik tentang tiga tingkatan Hadis Ahad berdasarkan jumlah perawi di setiap thabaqat (generasi) sanad beserta contoh-contoh historisnya.</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td><a href="3.html" target="_blank" class="link-meeting">Pertemuan 3</a></td>
+                    <td>
+                        <strong>Kualitas Hadis: Maqbul vs Mardud</strong>
+                        <span class="topic-desc">Analisis kualitatif hadis; membedakan antara hadis yang dapat diterima (Maqbul) sebagai hujjah dan hadis yang tertolak (Mardud) beserta sebab-sebab penolakannya.</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td><a href="4.html" target="_blank" class="link-meeting">Pertemuan 4</a></td>
+                    <td>
+                        <strong>Hadis Sahih: Standar Emas</strong>
+                        <span class="topic-desc">Membedah 5 syarat mutlak hadis Sahih (Sanad bersambung, Perawi adil & dhabit, Syadz, dan bebas Illat). Perbedaan Sahih Li-Dzatihi dan Sahih Li-Ghairihi.</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td><a href="5.html" target="_blank" class="link-meeting">Pertemuan 5</a></td>
+                    <td>
+                        <strong>Hadis Hasan: Tingkat Kedua</strong>
+                        <span class="topic-desc">Memahami karakteristik Hadis Hasan, perbedaannya dengan Sahih, serta kedudukannya sebagai sumber hukum Islam. Studi kasus hadis Hasan Li-Dzatihi dan Li-Ghairihi.</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td><a href="6.html" target="_blank" class="link-meeting">Pertemuan 6</a></td>
+                    <td>
+                        <strong>Tugas & Evaluasi Praktik</strong>
+                        <span class="topic-desc">Latihan analisis matan dan sanad sederhana. Peserta diminta mengklasifikasikan beberapa potongan hadis ke dalam kategori yang telah dipelajari.</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="text-align: center; font-weight: bold;">Pertemuan 7</td>
+                    <td style="text-align: center;">
+                        <span class="badge-uts">UJIAN TENGAH SEMESTER (UTS)</span>
+                        <span class="topic-desc" style="margin-top:10px;">Evaluasi komprehensif materi Pertemuan 1 s.d 6.</span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- CTA / Respon Section -->
+    <section class="cta-section" id="respon">
+        <h2>Ada Pertanyaan atau Masukan?</h2>
+        <p>Kritik dan saran konstruktif sangat berarti bagi pengembangan buku ini.<br>Kirimkan respon Anda langsung melalui formulir terintegrasi.</p>
+        <!-- Tautan ini mengarah ke file respon-pembaca.html yang akan Anda buat nanti -->
+        <a href="respon-pembaca.html" class="btn-respon">✉️ Kirim Respon Pembaca</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Ahmad Alfarisi — Pondok Pesantren Abi Center</p>
+        <p>"Menjaga sanad adalah menjaga agama."</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pertemuan 1: Pembagian Hadis Ahad - ILMU HADIS</title>
+    <style>
+        :root {
+            --primary-color: #1a5f2a; /* Hijau Pesantren */
+            --secondary-color: #d4af37; /* Emas */
+            --text-dark: #2c3e50;
+            --bg-light: #f8f9fa;
+            --white: #ffffff;
+            --border-color: #e0e0e0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        
+        body { line-height: 1.6; color: var(--text-dark); background-color: var(--bg-light); padding-bottom: 5rem; }
+
+        /* Navigation Bar for Chapter */
+        .chapter-nav { background: var(--primary-color); color: var(--white); padding: 1rem 0; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .nav-container { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 20px; }
+        .chapter-title { font-size: 1.1rem; font-weight: bold; }
+        .nav-links a { color: rgba(255,255,255,0.9); text-decoration: none; margin-left: 20px; font-size: 0.9rem; transition: 0.3s; }
+        .nav-links a:hover { color: var(--secondary-color); }
+
+        /* Main Content Layout */
+        .content-wrapper { max-width: 900px; margin: 3rem auto; padding: 0 20px; }
+        
+        h1 { font-size: 2.2rem; color: var(--primary-color); margin-bottom: 0.5rem; border-bottom: 3px solid var(--secondary-color); padding-bottom: 10px; display: inline-block; }
+        h2 { font-size: 1.6rem; color: var(--primary-color); margin-top: 2.5rem; margin-bottom: 1rem; }
+        h3 { font-size: 1.3rem; color: #444; margin-top: 2rem; margin-bottom: 0.8rem; }
+        p { margin-bottom: 1.2rem; text-align: justify; }
+
+        /* Special Boxes */
+        .quran-box { background: #fffbeb; border-left: 5px solid var(--secondary-color); padding: 1.5rem; margin: 2rem 0; border-radius: 0 8px 8px 0; font-style: italic; }
+        .quran-arab { font-family: 'Traditional Arabic', serif; font-size: 1.8rem; text-align: right; direction: rtl; margin-bottom: 0.5rem; color: var(--primary-color); }
+        
+        .info-box { background: #eef5f0; border: 1px solid #cde0d0; padding: 1.5rem; border-radius: 8px; margin: 2rem 0; }
+        .info-box strong { color: var(--primary-color); }
+
+        /* Tables */
+        table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; background: var(--white); border-radius: 8px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        th { background: var(--primary-color); color: var(--white); padding: 12px 15px; text-align: left; }
+        td { padding: 12px 15px; border-bottom: 1px solid var(--border-color); vertical-align: top; }
+        tr:last-child td { border-bottom: none; }
+        tr:nth-child(even) { background-color: #f9fdf9; }
+
+        /* Sanad Example */
+        .sanad-chain { background: #333; color: #fff; padding: 1.5rem; border-radius: 8px; font-family: monospace; font-size: 0.95rem; margin: 1.5rem 0; line-height: 2; }
+        .sanad-arrow { color: var(--secondary-color); margin: 0 5px; }
+
+        /* Quiz / Uji Formatif Section */
+        .quiz-section { margin-top: 4rem; background: var(--white); padding: 3rem; border-radius: 12px; box-shadow: 0 5px 25px rgba(0,0,0,0.08); border-top: 5px solid var(--primary-color); }
+        .quiz-header { text-align: center; margin-bottom: 2rem; }
+        .quiz-header h2 { border-bottom: none; margin-top: 0; }
+        
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; font-weight: bold; margin-bottom: 0.5rem; color: var(--primary-color); }
+        .form-control { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 6px; font-size: 1rem; transition: 0.3s; }
+        .form-control:focus { outline: none; border-color: var(--primary-color); box-shadow: 0 0 0 3px rgba(26, 95, 42, 0.1); }
+        select.form-control { appearance: none; background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e"); background-repeat: no-repeat; background-position: right 1rem center; background-size: 1em; }
+
+        .question-block { margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px dashed #ddd; }
+        .question-text { font-weight: 600; margin-bottom: 1rem; font-size: 1.05rem; }
+        .options label { display: block; padding: 10px; margin-bottom: 5px; cursor: pointer; border-radius: 6px; transition: 0.2s; }
+        .options label:hover { background: #f0f0f0; }
+        .options input[type="radio"] { margin-right: 10px; accent-color: var(--primary-color); }
+
+        textarea.form-control { min-height: 120px; resize: vertical; }
+
+        /* Buttons & Results */
+        .btn-group { display: flex; gap: 15px; flex-wrap: wrap; margin-top: 2rem; }
+        .btn { padding: 14px 28px; border: none; border-radius: 50px; font-weight: bold; cursor: pointer; transition: 0.3s; font-size: 1rem; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+        .btn-primary { background: var(--primary-color); color: white; }
+        .btn-primary:hover { background: #12421d; transform: translateY(-2px); }
+        .btn-secondary { background: var(--secondary-color); color: #000; }
+        .btn-secondary:hover { background: #b5952f; transform: translateY(-2px); }
+        .btn-outline { background: transparent; border: 2px solid var(--primary-color); color: var(--primary-color); }
+        .btn-outline:hover { background: var(--primary-color); color: white; }
+
+        .result-box { display: none; background: #eef5f0; padding: 2rem; border-radius: 8px; margin-top: 2rem; text-align: center; border: 2px solid var(--primary-color); }
+        .score-display { font-size: 3rem; font-weight: bold; color: var(--primary-color); margin: 1rem 0; }
+        .feedback-msg { font-size: 1.1rem; color: #555; margin-bottom: 1.5rem; }
+
+        /* Footer Navigation */
+        .chapter-footer { margin-top: 4rem; padding-top: 2rem; border-top: 1px solid #ddd; display: flex; justify-content: space-between; }
+        .chapter-footer a { text-decoration: none; color: var(--primary-color); font-weight: bold; display: flex; align-items: center; gap: 8px; transition: 0.3s; }
+        .chapter-footer a:hover { color: var(--secondary-color); }
+
+        @media (max-width: 768px) {
+            .content-wrapper { padding: 0 15px; margin: 2rem auto; }
+            h1 { font-size: 1.8rem; }
+            .quiz-section { padding: 1.5rem; }
+            .btn-group { flex-direction: column; }
+            .btn { width: 100%; }
+            .chapter-footer { flex-direction: column; gap: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Chapter Navigation -->
+    <nav class="chapter-nav">
+        <div class="nav-container">
+            <div class="chapter-title">ILMU HADIS | Pertemuan 1</div>
+            <div class="nav-links">
+                <a href="index.html">🏠 Beranda</a>
+                <a href="#materi">📖 Materi</a>
+                <a href="#uji-formatif">✍️ Uji Formatif</a>
+                <a href="2.html">Pertemuan 2 →</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="content-wrapper" id="materi">
+        <h1>Pembagian Hadis Ahad</h1>
+        <p style="font-size: 1.1rem; color: #666; margin-top: -0.5rem;">Berdasarkan Jumlah Perawi dan Berdasarkan Kuat Lemahnya</p>
+
+        <div class="quran-box">
+            <div class="quran-arab">يَا أَيُّهَا الَّذِينَ آمَنُوا إِن جَاءَكُمْ فَاسِقٌ بِنَبَإٍ فَتَبَيَّنُوا...</div>
+            <p><strong>QS. Al-Hujurat [49]: 6</strong><br>
+            "Wahai orang-orang yang beriman! Jika seseorang yang fasik datang kepadamu membawa suatu berita, maka telitilah kebenarannya..."<br>
+            <em>Ayat ini menjadi landasan utama urgensi ilmu jarh wa ta'dil dan klasifikasi hadis untuk memastikan validitas informasi agama.</em></p>
+        </div>
+
+        <h2>1. Pendahuluan: Urgensi Klasifikasi Hadis</h2>
+        <p>Dalam studi Ilmu Mustalahul Hadis, klasifikasi hadis bukan sekadar aktivitas akademis, melainkan upaya menjaga kemurnian syariat. Hadis Ahad menempati posisi sentral karena mayoritas hukum fikih, akidah, dan sejarah Islam bersumber darinya. Memahami pembagian hadis Ahad berdasarkan jumlah perawi dan kualitasnya adalah fondasi bagi siapa saja yang ingin meneliti atau mengamalkan sunnah Nabi SAW secara benar.</p>
+        
+        <p>Para ulama ushul berbeda pendapat mengenai kehujjahan hadis Ahad dalam masalah akidah, namun jumhur ulama sepakat bahwa hadis Ahad yang memenuhi syarat sahih atau hasan wajib diamalkan dalam masalah hukum amal (furu'). Pemahaman yang tepat tentang tingkatan hadis Ahad mencegah kita dari terjebak pada hadis palsu (maudhu') atau lemah (da'if) yang dapat menyesatkan umat.</p>
+
+        <h2>2. Pembagian Hadis Ahad Berdasarkan Jumlah Perawi</h2>
+        <p>Hadis Ahad didefinisikan sebagai hadis yang tidak mencapai derajat mutawatir, baik dari segi jumlah perawi di setiap thabaqat (generasi) sanad maupun dari sisi keyakinan pasti terjadinya peristiwa. Imam Ibnu Shalah dalam <em>Muqaddimah</em>-nya membagi hadis Ahad menjadi tiga kategori berdasarkan kuantitas perawi:</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 20%;">Jenis</th>
+                    <th style="width: 35%;">Definisi Teknis</th>
+                    <th>Karakteristik & Contoh</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Masyhur</strong></td>
+                    <td>Diriwayatkan oleh 3 orang atau lebih pada satu thabaqat sanad, namun belum mencapai batas mutawatir.</td>
+                    <td>Sering disebut <em>Mustafidl</em>. Memiliki popularitas tinggi di kalangan ahli hadis.<br><br><strong>Contoh:</strong> Hadis "Innamal a'malu bin niyyat" yang diriwayatkan oleh banyak sahabat namun sanadnya tidak mencapai ratusan perawi di tiap generasi.</td>
+                </tr>
+                <tr>
+                    <td><strong>Aziz</strong></td>
+                    <td>Diriwayatkan oleh minimal 2 orang pada salah satu thabaqat sanad, meskipun di thabaqat lain hanya 1 orang.</td>
+                    <td>Berasal dari kata <em>'azza</em> (langka/sedikit). Lebih kuat dari Gharib namun lebih lemah dari Masyhur.<br><br><strong>Contoh:</strong> Hadis "La yu'minu ahadukum hatta akuuna ahabba ilaihi..." (HR. Bukhari-Muslim) yang pada thabaqat tabi'in hanya diriwayatkan oleh 2 orang.</td>
+                </tr>
+                <tr>
+                    <td><strong>Gharib</strong></td>
+                    <td>Diriwayatkan oleh hanya 1 orang pada salah satu thabaqat sanad, baik di awal, tengah, maupun akhir sanad.</td>
+                    <td>Disebut juga <em>Fard</em>. Perlu ketelitian ekstra karena risiko kesalahan periwayatan lebih tinggi.<br><br><strong>Contoh:</strong> Hadis "Sesungguhnya setiap amal tergantung niatnya" jika ditelusuri hanya melalui jalur Umar bin Khattab ra. pada thabaqat sahabat.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="info-box">
+            <strong>💡 Catatan Penting:</strong> Status Masyhur, Aziz, atau Gharib <strong>tidak serta-merta</strong> menentukan sahih atau tidaknya sebuah hadis. Hadis Gharib bisa saja Sahih jika perawi tunggalnya tsiqah (terpercaya), sebaliknya hadis Masyhur bisa saja Da'if jika para perawinya bermasalah. Klasifikasi ini murni berbasis kuantitas.
+        </div>
+
+        <h2>3. Pembagian Hadis Ahad Berdasarkan Kuat Lemahnya</h2>
+        <p>Setelah diklasifikasikan berdasarkan jumlah, hadis Ahad kemudian dievaluasi kualitasnya berdasarkan terpenuhi atau tidaknya syarat-syarat penerimaan. Evaluasi ini menghasilkan dua kelompok besar:</p>
+
+        <h3>A. Hadis Maqbul (Diterima)</h3>
+        <p>Hadis yang memenuhi syarat-syarat kesahihan atau kebaikan sehingga dapat dijadikan hujjah. Terbagi menjadi:</p>
+        <ul>
+            <li><strong>Sahih Li-Dzatihi:</strong> Memenuhi 5 syarat sempurna (Sanad bersambung, Perawi adil, Dhabit sempurna, Tidak syadz, Tidak berillat).</li>
+            <li><strong>Sahih Li-Ghairihi:</strong> Asalnya Hasan Li-Dzatihi namun naik derajat menjadi Sahih karena adanya jalur penguat (mutabi' atau syahid).</li>
+            <li><strong>Hasan Li-Dzatihi:</strong> Memenuhi 5 syarat namun kedhabit-an perawinya kurang sempurna (hafalan sedikit lemah).</li>
+            <li><strong>Hasan Li-Ghairihi:</strong> Asalnya Da'if ringan namun naik derajat menjadi Hasan karena banyaknya jalur periwayatan.</li>
+        </ul>
+
+        <h3>B. Hadis Mardud (Ditolak)</h3>
+        <p>Hadis yang gugur satu atau lebih syarat penerimaannya. Contohnya:</p>
+        <ul>
+            <li><strong>Mursal:</strong> Gugur di level sahabat (Tabi'in langsung meriwayatkan dari Nabi).</li>
+            <li><strong>Munqathi':</strong> Gugur 1-2 perawi di tengah sanad.</li>
+            <li><strong>Mu'dlal:</strong> Gugur 2 perawi atau lebih berturut-turut.</li>
+            <li><strong>Mu'allaq:</strong> Gugur perawi di awal sanad (level periwayat kitab).</li>
+            <li><strong>Maudhu':</strong> Hadis palsu yang dibuat-buat.</li>
+        </ul>
+
+        <h2>4. Ilustrasi Sanad Konkret</h2>
+        <p>Berikut adalah visualisasi sederhana bagaimana perbedaan jumlah perawi terlihat dalam rantai sanad:</p>
+        
+        <div class="sanad-chain">
+            CONTOH SANAD AZIZ (Minimal 2 perawi di satu thabaqat):<br><br>
+            Al-Bukhari <span class="sanad-arrow">←</span> Musaddad <span class="sanad-arrow">←</span> Yahya bin Sa'id <span class="sanad-arrow">←</span> Syu'bah<br>
+            Muslim <span class="sanad-arrow">←</span> Qutaibah <span class="sanad-arrow">↗</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&...... (2 perawi di thabaqat Tabi'in)<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp...... (1 perawi di thabaqat Sahabat)<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&......
